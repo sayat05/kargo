@@ -1,6 +1,6 @@
 <template>
-    <div>
-    
+    <div class="w-full h-100 bg-gray-200">
+        Test
     </div>
 </template>
 
