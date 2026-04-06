@@ -1,12 +1,19 @@
 <template>
-    <div class="w-full h-100 bg-gray-200">
-        Test
+    <div class="w-full h-full ">
+        <my-header/>
+        
+        <router-view/>
+        
+    
     </div>
 </template>
 
 <script>
+import MyHeader from "@/components/MyHeader.vue";
+import ProductCard from "@/components/ProductCard.vue";
 export default {
-    name: 'App'
+    name: 'App',
+    components: {ProductCard, MyHeader}
 }
 </script>
 
