@@ -2,7 +2,7 @@
     <input :value="modelValue"
            @input="updateInput"
            type="text"
-           class="p-1 border borderborder-gray-200 outline-none">
+           class="p-2 border border-gray-200 outline-none">
 </template>
 
 <script>
