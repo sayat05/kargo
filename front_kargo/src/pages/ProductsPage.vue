@@ -1,8 +1,8 @@
 <template>
     <div class="flex">
-        <aside class="w-1/8 bg-gray-500 p-4 max-h-full   text-white">
+        <my-aside class="w-1/8">
             Меню
-        </aside>
+        </my-aside>
         
         <div class="w-6/8 flex bg-red-100 flex-col !py-5">
             <div class="text-center">
@@ -24,12 +24,17 @@
 <script>
 import ProductCard from "@/components/ProductCard.vue";
 import MyInput from "@/components/MyUI/MyInput.vue";
+import MyAside from "@/components/MyUI/MyAside.vue";
 export default {
     name: "ProductsPage",
-    components: {MyInput, ProductCard},
-    data(){
-        return{
-            search:''
+    components: {
+        MyAside,
+        MyInput,
+        ProductCard
+    },
+    data() {
+        return {
+            search: ''
         }
     }
 }
