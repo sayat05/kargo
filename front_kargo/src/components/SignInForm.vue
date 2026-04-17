@@ -1,17 +1,19 @@
 <template>
     <form
-        @submit.prevent="login"
+        @submit.prevent="signIn"
         class="!mx-auto !my-10 flex flex-col gap-5 p-5 border rounded-lg w-100 ">
         <h3 class="text-center">Sign In</h3>
         
+        <p v-if="userStore.error" class="text-red-500 text-sm text-center">{{ userStore.error }}</p>
+        
         <div class="flex items-center justify-between">
             <label for="email">Email: </label>
-            <my-input v-model="user.email" id="email" type="email" placeholder="name" required/>
+            <my-input v-model="userStore.email" id="email" type="email" placeholder="name" required/>
         </div>
         
         <div class="flex items-center justify-between">
             <label for="password">Password: </label>
-            <my-input v-model="user.password" id="password" type="password" placeholder="password" required/>
+            <my-input v-model="userStore.password" id="password" type="password" placeholder="password" required/>
         </div>
         
         <div class="flex justify-end items-center gap-5 !mt-5">
@@ -23,7 +25,7 @@
 </template>
 
 <script>
-import router from "@/router.js";
+import {useUserStore} from "@/stores/userStore";
 import MyInput from "@/components/MyUI/MyInput.vue";
 import MyButton from "@/components/MyUI/MyButton.vue";
 
@@ -35,18 +37,19 @@ export default {
     },
     data() {
         return {
-            user: {
-                email: '',
-                password: ''
-            },
-        };
+            userStore: useUserStore()
+        }
     },
     methods: {
-        async login() {
-            console.log('click')
-            sessionStorage.setItem('email', this.user.email);
-            sessionStorage.setItem('password', this.user.password);
-            await router.push(`/personal/${this.user.email}`);
+        async signIn() {
+            try {
+                const loggedInUser = await this.userStore.signIn();
+                if (loggedInUser) {
+                    await this.$router.push(`/personal/${loggedInUser.id}`);
+                }
+            } catch (e) {
+                console.error('Login failed');
+            }
         }
     }
 }
