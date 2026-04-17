@@ -102,6 +102,36 @@ export const useUserStore = defineStore('user', {
     getters: {
         isAuthenticated: (state) => !!state.user,
         userRole: (state) => state.user?.role || null,
-        userId: (state) => state.user?.id || null
+        userId: (state) => state.user?.id || null,
+        menuItems: (state) => {
+            const role = state.user?.role;
+            const id = state.user?.id;
+            
+            if (role === 'Buyer') {
+                return [
+                    { name: 'Маркетплейс', path: '/productsPage', icon: '🛍️' },
+                    { name: 'Мои заказы', path: `/personal/${id}/orders`, icon: '📦' },
+                    { name: 'Отслеживание', path: `/personal/${id}/tracking`, icon: '🚚' },
+                    { name: 'Избранное', path: `/personal/${id}/favorites`, icon: '⭐' },
+                    { name: 'Профиль', path: `/personal/${id}/profile`, icon: '👤' },
+                ];
+            }
+            
+            if (role === 'Salesman') {
+                return [
+                    { name: 'Мои товары', path: `/personal/${id}/my-products`, icon: '🏷️' },
+                    { name: 'Заказы на продажу', path: `/personal/${id}/sales`, icon: '💰' },
+                    { name: 'Склад', path: `/personal/${id}/warehouse`, icon: '🏠' },
+                    { name: 'Профиль', path: `/personal/${id}/profile`, icon: '👤' },
+                ];
+            }
+            
+            if (id) {
+                return [
+                    { name: 'Профиль', path: `/personal/${id}/profile`, icon: '👤' },
+                ];
+            }
+            return [];
+        }
     }
 });
