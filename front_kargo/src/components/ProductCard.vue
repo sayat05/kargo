@@ -1,6 +1,6 @@
 <template>
     <div
-        class="max-w-sm min-h-auto rounded-lg overflow-hidden hover:shadow-lg border border-black-200 duration-200 hover:-translate-y-1">
+        class="max-w-sm min-h-100 max-h-auto rounded-lg p-3 overflow-hidden hover:shadow-lg border border-black-200 duration-300 hover:-translate-y-1">
         <img class="w-full h-auto object-cover"
              src="https://s.alicdn.com/@sc04/kf/H55c06848615a4909aa0b2dcd5cf9daceV.jpg_960x960q80.jpg" alt="">
         
@@ -12,18 +12,22 @@
             </p>
         </div>
         
-        <div class="px-6 pt-4 pb-2">
-            <button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full cursor-pointer">
-                Action Button
-            </button>
+        <div class="flex justify-end">
+            <my-button>
+                Detail
+            </my-button>
         </div>
-        
+    
     </div>
 </template>
 
 <script>
+import MyButton from "@/components/MyUI/MyButton.vue";
 export default {
-    name: "ProductCard"
+    name: "ProductCard",
+    components: {
+        MyButton
+    }
 }
 </script>
 
