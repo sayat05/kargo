@@ -6,6 +6,8 @@ import PersonPage from "@/pages/PersonPage.vue";
 import ProductsPage from "@/pages/ProductsPage.vue";
 import HomePage from "@/pages/HomePage.vue";
 
+// Импортируем (будущие) компоненты для подстраниц ЛК
+// Пока можем использовать заглушки прямо в роутере или создать файлы
 const routes = [
     { path: '/', redirect: '/home' },
     { path: '/home', name: 'HomePage', component: HomePage },
@@ -19,7 +21,29 @@ const routes = [
         path: '/personal/:id', 
         name: 'PersonPage', 
         component: PersonPage,
-        meta: { requiresAuth: true }
+        meta: { requiresAuth: true },
+        children: [
+            {
+                path: 'orders',
+                name: 'UserOrders',
+                component: () => import('@/components/Person/UserOrders.vue')
+            },
+            {
+                path: 'tracking',
+                name: 'UserTracking',
+                component: () => import('@/components/Person/UserTracking.vue')
+            },
+            {
+                path: 'favorites',
+                name: 'UserFavorites',
+                component: () => import('@/components/Person/UserFavorites.vue')
+            },
+            {
+                path: 'profile',
+                name: 'UserProfile',
+                component: () => import('@/components/Person/UserProfile.vue')
+            }
+        ]
     },
     { 
         path: '/productsPage', 
