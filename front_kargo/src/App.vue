@@ -1,27 +1,30 @@
 <template>
-    <div class="w-full h-full ">
-        <my-header/>
-        
-        <router-view/>
-        
-    
+    <div class="flex min-h-screen w-full">
+        <div class="flex flex-col flex-1">
+            <my-header/>
+            <main class="flex-1 bg-gray-100">
+                <router-view/>
+            </main>
+        </div>
     </div>
 </template>
 
 <script>
 import MyHeader from "@/components/MyHeader.vue";
-import ProductCard from "@/components/ProductCard.vue";
+import MyAside from "@/components/MyUI/MyAside.vue";
+
 export default {
     name: 'App',
-    components: {ProductCard, MyHeader}
+    components: {
+        MyHeader,
+        MyAside
+    },
 }
 </script>
 
 <style>
-
 * {
     margin: 0;
     box-sizing: border-box;
 }
-
 </style>
