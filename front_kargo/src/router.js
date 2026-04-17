@@ -6,8 +6,6 @@ import PersonPage from "@/pages/PersonPage.vue";
 import ProductsPage from "@/pages/ProductsPage.vue";
 import HomePage from "@/pages/HomePage.vue";
 
-// Импортируем (будущие) компоненты для подстраниц ЛК
-// Пока можем использовать заглушки прямо в роутере или создать файлы
 const routes = [
     { path: '/', redirect: '/home' },
     { path: '/home', name: 'HomePage', component: HomePage },
@@ -23,26 +21,18 @@ const routes = [
         component: PersonPage,
         meta: { requiresAuth: true },
         children: [
-            {
-                path: 'orders',
-                name: 'UserOrders',
-                component: () => import('@/components/Person/UserOrders.vue')
-            },
-            {
-                path: 'tracking',
-                name: 'UserTracking',
-                component: () => import('@/components/Person/UserTracking.vue')
-            },
-            {
-                path: 'favorites',
-                name: 'UserFavorites',
-                component: () => import('@/components/Person/UserFavorites.vue')
-            },
-            {
-                path: 'profile',
-                name: 'UserProfile',
-                component: () => import('@/components/Person/UserProfile.vue')
-            }
+            // Общие
+            { path: 'profile', component: () => import('@/components/Person/UserProfile.vue') },
+            
+            // Для Buyer
+            { path: 'orders', component: () => import('@/components/Person/UserOrders.vue') },
+            { path: 'tracking', component: () => import('@/components/Person/UserTracking.vue') },
+            { path: 'favorites', component: () => import('@/components/Person/UserFavorites.vue') },
+            
+            // Для Salesman
+            { path: 'my-products', component: () => import('@/components/Person/SalesProducts.vue') },
+            { path: 'sales', component: () => import('@/components/Person/SalesOrders.vue') },
+            { path: 'warehouse', component: () => import('@/components/Person/SalesWarehouse.vue') }
         ]
     },
     { 
