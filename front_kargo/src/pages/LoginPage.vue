@@ -8,7 +8,6 @@
 <script>
 import MyInput from "@/components/MyUI/MyInput.vue";
 import SignInForm from "@/components/SignInForm.vue";
-import router from "@/router.js";
 import SignUpForm from "@/components/SignUpForm.vue";
 
 export default {
@@ -21,24 +20,10 @@ export default {
     data() {
         return {
             isNewUser: false,
-            isExistEmail: false
+            isExistEmail: false,
         };
     },
-    methods: {
-        async getUserByEmail() {
-            try {
-                const user = sessionStorage.getItem('email');
-                await router.push(`/personal/${user}`);
-            } catch (error) {
-                console.log(error.response)
-            }
-        }
-    },
-    mounted() {
-        this.isExistEmail = sessionStorage.getItem('email');
-        if (this.isExistEmail) {
-            this.getUserByEmail();
-        }
+    async mounted() {
     }
 }
 </script>
