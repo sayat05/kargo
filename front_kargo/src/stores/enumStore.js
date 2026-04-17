@@ -14,6 +14,7 @@ export const useEnumStore = defineStore('enum', {
                     'Salesman',
                     'Buyer',
                     'Broker',
+                    'Supplier'
                 ];
             } catch (error) {
                 alert(error.message);
