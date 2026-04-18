@@ -125,6 +125,30 @@ export const useUserStore = defineStore('user', {
                     { name: 'Профиль', path: `/personal/${id}/profile`, icon: '👤' },
                 ];
             }
+
+            if (role === 'Broker') {
+                return [
+                    { name: 'Заявки на услуги', path: `/personal/${id}/broker-requests`, icon: '📝' },
+                    { name: 'Мои клиенты', path: `/personal/${id}/broker-clients`, icon: '👥' },
+                    { name: 'Профиль', path: `/personal/${id}/profile`, icon: '👤' },
+                ];
+            }
+
+            if (role === 'Supplier') {
+                return [
+                    { name: 'Грузы в работе', path: `/personal/${id}/logistics-cargo`, icon: '🚛' },
+                    { name: 'Управление статусами', path: `/personal/${id}/logistics-orders`, icon: '📍' },
+                    { name: 'Профиль', path: `/personal/${id}/profile`, icon: '👤' },
+                ];
+            }
+
+            if (role === 'Admin') {
+                return [
+                    { name: 'Модерация', path: `/personal/${id}/admin-moderation`, icon: '⚖️' },
+                    { name: 'Пользователи', path: `/personal/${id}/admin-users`, icon: '👥' },
+                    { name: 'Профиль', path: `/personal/${id}/profile`, icon: '👤' },
+                ];
+            }
             
             if (id) {
                 return [
