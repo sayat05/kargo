@@ -32,7 +32,19 @@ const routes = [
             // Для Salesman
             { path: 'my-products', component: () => import('@/components/Person/SalesProducts.vue') },
             { path: 'sales', component: () => import('@/components/Person/SalesOrders.vue') },
-            { path: 'warehouse', component: () => import('@/components/Person/SalesWarehouse.vue') }
+            { path: 'warehouse', component: () => import('@/components/Person/SalesWarehouse.vue') },
+
+            // Для Broker
+            { path: 'broker-requests', component: () => import('@/components/Person/BrokerRequests.vue') },
+            { path: 'broker-clients', component: () => import('@/components/Person/BrokerClients.vue') },
+
+            // Для Supplier
+            { path: 'logistics-cargo', component: () => import('@/components/Person/LogisticsCargo.vue') },
+            { path: 'logistics-orders', component: () => import('@/components/Person/LogisticsOrders.vue') },
+
+            // Для Admin
+            { path: 'admin-moderation', component: () => import('@/components/Person/AdminModeration.vue') },
+            { path: 'admin-users', component: () => import('@/components/Person/AdminUsers.vue') }
         ]
     },
     { 
