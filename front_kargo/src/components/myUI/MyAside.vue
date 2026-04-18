@@ -1,13 +1,23 @@
 <template>
-    <aside v-if="!isShow" class="p-4 bg-gray-500 min-h-screen text-white flex flex-col gap-5">
-        <div class="flex justify-end">
-            <option-icon @click="isShow = !isShow"/>
+    <div class="h-full flex flex-col overflow-hidden relative">
+        
+        <div v-if="!isOpen" class="!p-4 flex justify-end">
+            <option-icon 
+                @click="isOpen = true" 
+                class="cursor-pointer text-black hover:scale-110"/>
         </div>
-        <slot/>
-    </aside>
-    
-    <div v-else class="p-4">
-        <option-icon @click="isShow = !isShow"/>
+
+        <div v-else class="flex-1 flex flex-col bg-gray-500 h-full overflow-hidden shadow-2xl">
+            <div class="!p-4 flex justify-end shrink-0">
+                <option-icon 
+                    @click="isOpen = false" 
+                    class="cursor-pointer text-white"/>
+            </div>
+
+            <aside class="flex-1 !p-6 text-white overflow-y-auto">
+                <slot/>
+            </aside>
+        </div>
     </div>
 </template>
 
@@ -19,12 +29,18 @@ export default {
     components: {OptionIcon},
     data() {
         return {
-            isShow: false
+            isOpen: true
         }
     }
 }
 </script>
 
 <style scoped>
-
+aside::-webkit-scrollbar {
+    width: 4px;
+}
+aside::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+}
 </style>
