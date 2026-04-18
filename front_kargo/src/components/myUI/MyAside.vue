@@ -12,7 +12,7 @@
 </template>
 
 <script>
-import OptionIcon from "@/components/Icons/OptionIcon.vue";
+import OptionIcon from "@/components/icons/OptionIcon.vue";
 
 export default {
     name: "MyAside",

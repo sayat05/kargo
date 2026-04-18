@@ -34,9 +34,9 @@
 </template>
 
 <script>
-import MyInput from "@/components/MyUI/MyInput.vue";
-import MySelect from "@/components/MyUI/MySelect.vue";
-import MyButton from "@/components/MyUI/MyButton.vue";
+import MyInput from "@/components/myUI/MyInput.vue";
+import MySelect from "@/components/myUI/MySelect.vue";
+import MyButton from "@/components/myUI/MyButton.vue";
 import {useUserStore} from "@/stores/userStore";
 import {useEnumStore} from "@/stores/enumStore.js";
 

@@ -42,7 +42,7 @@
 </template>
 
 <script>
-import MyInput from "@/components/MyUI/MyInput.vue";
+import MyInput from "@/components/myUI/MyInput.vue";
 export default {
     name: 'MyHeader',
     components: {

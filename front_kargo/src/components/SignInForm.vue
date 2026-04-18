@@ -26,8 +26,8 @@
 
 <script>
 import {useUserStore} from "@/stores/userStore";
-import MyInput from "@/components/MyUI/MyInput.vue";
-import MyButton from "@/components/MyUI/MyButton.vue";
+import MyInput from "@/components/myUI/MyInput.vue";
+import MyButton from "@/components/myUI/MyButton.vue";
 
 export default {
     name: "SignInForm",

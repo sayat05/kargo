@@ -6,7 +6,7 @@
 </template>
 
 <script>
-import MyInput from "@/components/MyUI/MyInput.vue";
+import MyInput from "@/components/myUI/MyInput.vue";
 import SignInForm from "@/components/SignInForm.vue";
 import SignUpForm from "@/components/SignUpForm.vue";
 

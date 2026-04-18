@@ -23,8 +23,8 @@
 
 <script>
 import ProductCard from "@/components/ProductCard.vue";
-import MyInput from "@/components/MyUI/MyInput.vue";
-import MyAside from "@/components/MyUI/MyAside.vue";
+import MyInput from "@/components/myUI/MyInput.vue";
+import MyAside from "@/components/myUI/MyAside.vue";
 export default {
     name: "ProductsPage",
     components: {

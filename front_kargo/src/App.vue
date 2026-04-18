@@ -11,7 +11,7 @@
 
 <script>
 import MyHeader from "@/components/MyHeader.vue";
-import MyAside from "@/components/MyUI/MyAside.vue";
+import MyAside from "@/components/myUI/MyAside.vue";
 
 export default {
     name: 'App',

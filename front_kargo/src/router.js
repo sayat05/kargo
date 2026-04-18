@@ -22,29 +22,29 @@ const routes = [
         meta: { requiresAuth: true },
         children: [
             // Общие
-            { path: 'profile', component: () => import('@/components/Person/UserProfile.vue') },
+            { path: 'profile', component: () => import('@/components/person/UserProfile.vue') },
             
             // Для Buyer
-            { path: 'orders', component: () => import('@/components/Person/UserOrders.vue') },
-            { path: 'tracking', component: () => import('@/components/Person/UserTracking.vue') },
-            { path: 'favorites', component: () => import('@/components/Person/UserFavorites.vue') },
+            { path: 'orders', component: () => import('@/components/person/UserOrders.vue') },
+            { path: 'tracking', component: () => import('@/components/person/UserTracking.vue') },
+            { path: 'favorites', component: () => import('@/components/person/UserFavorites.vue') },
             
             // Для Salesman
-            { path: 'my-products', component: () => import('@/components/Person/SalesProducts.vue') },
-            { path: 'sales', component: () => import('@/components/Person/SalesOrders.vue') },
-            { path: 'warehouse', component: () => import('@/components/Person/SalesWarehouse.vue') },
+            { path: 'my-products', component: () => import('@/compots/person/SalesProducts.vue') },
+            { path: 'sales', component: () => import('@/components/person/SalesOrders.vue') },
+            { path: 'warehouse', component: () => import('@/components/person/SalesWarehouse.vue') },
 
             // Для Broker
-            { path: 'broker-requests', component: () => import('@/components/Person/BrokerRequests.vue') },
-            { path: 'broker-clients', component: () => import('@/components/Person/BrokerClients.vue') },
+            { path: 'broker-requests', component: () => import('@/components/person/BrokerRequests.vue') },
+            { path: 'broker-clients', component: () => import('@/components/person/BrokerClients.vue') },
 
             // Для Supplier
-            { path: 'logistics-cargo', component: () => import('@/components/Person/LogisticsCargo.vue') },
-            { path: 'logistics-orders', component: () => import('@/components/Person/LogisticsOrders.vue') },
+            { path: 'logistics-cargo', component: () => import('@/components/person/LogisticsCargo.vue') },
+            { path: 'logistics-orders', component: () => import('@/components/person/LogisticsOrders.vue') },
 
             // Для Admin
-            { path: 'admin-moderation', component: () => import('@/components/Person/AdminModeration.vue') },
-            { path: 'admin-users', component: () => import('@/components/Person/AdminUsers.vue') }
+            { path: 'admin-moderation', component: () => import('@/components/person/AdminModeration.vue') },
+            { path: 'admin-users', component: () => import('@/components/person/AdminUsers.vue') }
         ]
     },
     { 

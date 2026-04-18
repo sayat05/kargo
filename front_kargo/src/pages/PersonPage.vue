@@ -2,8 +2,8 @@
     <div class="flex min-h-[calc(100vh-5rem)] bg-gray-100">
         <my-aside>
             <nav class="flex flex-col gap-2">
-                <router-link 
-                    v-for="item in userStore.menuItems" 
+                <router-link
+                    v-for="item in userStore.menuItems"
                     :key="item.path"
                     :to="item.path"
                     class="p-3 hover:bg-gray-600 rounded transition-colors flex items-center gap-3 border-l-4 border-transparent"
@@ -14,7 +14,7 @@
                 
                 <hr class="border-gray-400 !my-4">
                 
-                <button 
+                <button
                     @click="handleLogout"
                     class="p-3 hover:bg-red-600 hover:text-white rounded transition-colors text-left flex items-center gap-3 border-l-4 border-transparent">
                     <span>🚪</span>
@@ -48,7 +48,7 @@
 
 <script>
 import { useUserStore } from "@/stores/userStore";
-import MyAside from "@/components/MyUI/MyAside.vue";
+import MyAside from "@/components/myUI/MyAside.vue";
 
 export default {
     name: 'PersonPage',

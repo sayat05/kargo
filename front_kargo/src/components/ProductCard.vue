@@ -22,7 +22,7 @@
 </template>
 
 <script>
-import MyButton from "@/components/MyUI/MyButton.vue";
+import MyButton from "@/components/myUI/MyButton.vue";
 export default {
     name: "ProductCard",
     components: {
