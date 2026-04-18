@@ -10,7 +10,7 @@
 </template>
 
 <script>
-import MyHeader from "@/components/MyHeader.vue";
+import MyHeader from "@/components/myUI/MyHeader.vue";
 import MyAside from "@/components/myUI/MyAside.vue";
 
 export default {
