@@ -25,13 +25,13 @@
 
         <main class="flex-1 !overflow-y-auto">
             <div class="w-6/8  !mx-auto !py-8">
-                <header class="!mb-8 flex justify-between items-center border-b pb-4">
+                <header class="!mb-8 flex justify-between items-center border-b !pb-4">
                     <h1 class="text-2xl font-bold text-gray-800 uppercase">
                         {{ currentSectionName }}
                     </h1>
                     <div class="flex items-center gap-3">
                         <span class="text-sm text-gray-500 italic">Добро пожаловать, {{ userStore.user?.name }}</span>
-                        <span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-[10px] font-bold uppercase">{{ userStore.userRole }}</span>
+                        <span class="!px-2 !py-1 bg-green-100 text-green-700 rounded-md text-[10px] font-bold uppercase">{{ userStore.userRole }}</span>
                     </div>
                 </header>
 

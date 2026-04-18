@@ -21,30 +21,65 @@ const routes = [
         component: PersonPage,
         meta: { requiresAuth: true },
         children: [
-            // Общие
+            { path: '', redirect: to => `${to.path}/profile` },
             { path: 'profile', component: () => import('@/components/person/UserProfile.vue') },
             
-            // Для Buyer
-            { path: 'orders', component: () => import('@/components/person/UserOrders.vue') },
-            { path: 'tracking', component: () => import('@/components/person/UserTracking.vue') },
-            { path: 'favorites', component: () => import('@/components/person/UserFavorites.vue') },
+            // Группа Покупателя (Buyer)
+            { 
+                path: 'buyer', 
+                children: [
+                    { path: '', redirect: 'buyer/dashboard' },
+                    { path: 'dashboard', component: () => import('@/components/person/buyer/BuyerDashboard.vue') },
+                    { path: 'orders', component: () => import('@/components/person/buyer/UserOrders.vue') },
+                    { path: 'tracking', component: () => import('@/components/person/buyer/UserTracking.vue') },
+                    { path: 'favorites', component: () => import('@/components/person/buyer/UserFavorites.vue') },
+                ]
+            },
             
-            // Для Salesman
-            { path: 'my-products', component: () => import('@/compots/person/SalesProducts.vue') },
-            { path: 'sales', component: () => import('@/components/person/SalesOrders.vue') },
-            { path: 'warehouse', component: () => import('@/components/person/SalesWarehouse.vue') },
+            // Группа Продавца (Salesman)
+            { 
+                path: 'salesman', 
+                children: [
+                    { path: '', redirect: 'salesman/dashboard' },
+                    { path: 'dashboard', component: () => import('@/components/person/salesman/SalesmanDashboard.vue') },
+                    { path: 'products', component: () => import('@/components/person/salesman/SalesProducts.vue') },
+                    { path: 'orders', component: () => import('@/components/person/salesman/SalesOrders.vue') },
+                    { path: 'warehouse', component: () => import('@/components/person/salesman/SalesWarehouse.vue') },
+                ]
+            },
 
-            // Для Broker
-            { path: 'broker-requests', component: () => import('@/components/person/BrokerRequests.vue') },
-            { path: 'broker-clients', component: () => import('@/components/person/BrokerClients.vue') },
+            // Группа Брокера (Broker)
+            { 
+                path: 'broker', 
+                children: [
+                    { path: '', redirect: 'broker/dashboard' },
+                    { path: 'dashboard', component: () => import('@/components/person/broker/BrokerDashboard.vue') },
+                    { path: 'requests', component: () => import('@/components/person/broker/BrokerRequests.vue') },
+                    { path: 'clients', component: () => import('@/components/person/broker/BrokerClients.vue') },
+                ]
+            },
 
-            // Для Supplier
-            { path: 'logistics-cargo', component: () => import('@/components/person/LogisticsCargo.vue') },
-            { path: 'logistics-orders', component: () => import('@/components/person/LogisticsOrders.vue') },
+            // Группа Поставщика (Supplier)
+            { 
+                path: 'supplier', 
+                children: [
+                    { path: '', redirect: 'supplier/dashboard' },
+                    { path: 'dashboard', component: () => import('@/components/person/supplier/SupplierDashboard.vue') },
+                    { path: 'cargo', component: () => import('@/components/person/supplier/LogisticsCargo.vue') },
+                    { path: 'orders', component: () => import('@/components/person/supplier/LogisticsOrders.vue') },
+                ]
+            },
 
-            // Для Admin
-            { path: 'admin-moderation', component: () => import('@/components/person/AdminModeration.vue') },
-            { path: 'admin-users', component: () => import('@/components/person/AdminUsers.vue') }
+            // Группа Админа (Admin)
+            { 
+                path: 'admin', 
+                children: [
+                    { path: '', redirect: 'admin/dashboard' },
+                    { path: 'dashboard', component: () => import('@/components/person/admin/AdminDashboard.vue') },
+                    { path: 'moderation', component: () => import('@/components/person/admin/AdminModeration.vue') },
+                    { path: 'users', component: () => import('@/components/person/admin/AdminUsers.vue') },
+                ]
+            }
         ]
     },
     { 

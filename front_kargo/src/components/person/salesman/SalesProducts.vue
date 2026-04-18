@@ -6,7 +6,7 @@
                 + Добавить товар
             </button>
         </div>
-        <div class="text-center py-10 text-gray-500 border-2 border-dashed border-gray-200 rounded-lg">
+        <div class="text-center py-10 text-gray-500 border-2 border-dashed border-gray-200 rounded-lg !mt-5">
             У вас пока нет добавленных товаров.
         </div>
     </div>

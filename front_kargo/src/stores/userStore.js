@@ -109,43 +109,48 @@ export const useUserStore = defineStore('user', {
             
             if (role === 'Buyer') {
                 return [
+                    { name: 'Главная', path: `/personal/${id}/buyer/dashboard`, icon: '📊' },
                     { name: 'Маркетплейс', path: '/productsPage', icon: '🛍️' },
-                    { name: 'Мои заказы', path: `/personal/${id}/orders`, icon: '📦' },
-                    { name: 'Отслеживание', path: `/personal/${id}/tracking`, icon: '🚚' },
-                    { name: 'Избранное', path: `/personal/${id}/favorites`, icon: '⭐' },
+                    { name: 'Мои заказы', path: `/personal/${id}/buyer/orders`, icon: '📦' },
+                    { name: 'Отслеживание', path: `/personal/${id}/buyer/tracking`, icon: '🚚' },
+                    { name: 'Избранное', path: `/personal/${id}/buyer/favorites`, icon: '⭐' },
                     { name: 'Профиль', path: `/personal/${id}/profile`, icon: '👤' },
                 ];
             }
             
             if (role === 'Salesman') {
                 return [
-                    { name: 'Мои товары', path: `/personal/${id}/my-products`, icon: '🏷️' },
-                    { name: 'Заказы на продажу', path: `/personal/${id}/sales`, icon: '💰' },
-                    { name: 'Склад', path: `/personal/${id}/warehouse`, icon: '🏠' },
+                    { name: 'Главная', path: `/personal/${id}/salesman/dashboard`, icon: '📊' },
+                    { name: 'Мои товары', path: `/personal/${id}/salesman/products`, icon: '🏷️' },
+                    { name: 'Заказы на продажу', path: `/personal/${id}/salesman/orders`, icon: '💰' },
+                    { name: 'Склад', path: `/personal/${id}/salesman/warehouse`, icon: '🏠' },
                     { name: 'Профиль', path: `/personal/${id}/profile`, icon: '👤' },
                 ];
             }
 
             if (role === 'Broker') {
                 return [
-                    { name: 'Заявки на услуги', path: `/personal/${id}/broker-requests`, icon: '📝' },
-                    { name: 'Мои клиенты', path: `/personal/${id}/broker-clients`, icon: '👥' },
+                    { name: 'Главная', path: `/personal/${id}/broker/dashboard`, icon: '📊' },
+                    { name: 'Заявки на услуги', path: `/personal/${id}/broker/requests`, icon: '📝' },
+                    { name: 'Мои клиенты', path: `/personal/${id}/broker/clients`, icon: '👥' },
                     { name: 'Профиль', path: `/personal/${id}/profile`, icon: '👤' },
                 ];
             }
 
             if (role === 'Supplier') {
                 return [
-                    { name: 'Грузы в работе', path: `/personal/${id}/logistics-cargo`, icon: '🚛' },
-                    { name: 'Управление статусами', path: `/personal/${id}/logistics-orders`, icon: '📍' },
+                    { name: 'Главная', path: `/personal/${id}/supplier/dashboard`, icon: '📊' },
+                    { name: 'Грузы в работе', path: `/personal/${id}/supplier/cargo`, icon: '🚛' },
+                    { name: 'Управление статусами', path: `/personal/${id}/supplier/orders`, icon: '📍' },
                     { name: 'Профиль', path: `/personal/${id}/profile`, icon: '👤' },
                 ];
             }
 
             if (role === 'Admin') {
                 return [
-                    { name: 'Модерация', path: `/personal/${id}/admin-moderation`, icon: '⚖️' },
-                    { name: 'Пользователи', path: `/personal/${id}/admin-users`, icon: '👥' },
+                    { name: 'Главная', path: `/personal/${id}/admin/dashboard`, icon: '📊' },
+                    { name: 'Модерация', path: `/personal/${id}/admin/moderation`, icon: '⚖️' },
+                    { name: 'Пользователи', path: `/personal/${id}/admin/users`, icon: '👥' },
                     { name: 'Профиль', path: `/personal/${id}/profile`, icon: '👤' },
                 ];
             }

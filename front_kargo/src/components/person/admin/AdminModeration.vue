@@ -18,7 +18,7 @@
                 <div class="text-3xl font-black text-green-700">0</div>
             </div>
         </div>
-
+        
         <div class="text-center py-10 border-2 border-dashed rounded-xl text-gray-400">
             Все запросы обработаны. Очередь пуста.
         </div>
